@@ -73,25 +73,39 @@ Track:
 ## Architecture Overview
 
 ```text
-Client Applications
-        |
-        |
-   API Gateway
-      (Go)
-        |
-------------------------------------------------
-|             |               |                |
-Auth       Rate Limit      Logging        Metrics
-|             |               |                |
-Postgres     Redis         Postgres        Redis
-        \         |         /
-         \        |        /
-          \       |       /
-           Real-Time Events
-                    |
-              WebSockets
-                    |
-            Next.js Dashboard
+                           Client Applications
+                    (Web, Mobile, Backend Services)
+                                      |
+                                      |
+                               HTTPS Requests
+                                      |
+                                      |
+                    +--------------------------------+
+                    |        API Gateway             |
+                    |         (Golang)               |
+                    +--------------------------------+
+                                      |
+          ----------------------------------------------------------------
+          |                        |                    |                 |
+          |                        |                    |                 |
+     Authentication          Rate Limiter         Request Logger      Metrics Engine
+      & API Keys                (Redis)              (Go)              (Go)
+          |                        |                    |                 |
+          |                        |                    |                 |
+     PostgreSQL                Redis Cache        PostgreSQL        Redis Cache
+       (Prisma)                                                   (Realtime Stats)
+          |                                                         |
+          |                                                         |
+          -----------------------------------------------------------
+                                      |
+                                      |
+                              Event Publisher
+                                      |
+                                      |
+                              WebSocket Hub
+                                      |
+                                      |
+                           Next.js Dashboard
 ```
 
 ---
