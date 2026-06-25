@@ -4,7 +4,7 @@
 
  ObservAI is an API Gateway & Observability Platform designed for developers and modern engineering teams. It provides a centralized layer to authenticate, monitor, analyze and control API traffic while offering real-time visibility into system performance.
 
-Instead of connecting applications directly to services, requests pass through PromptGate where they can be authenticated, rate-limited, logged and analyzed before reaching their destination.
+Instead of connecting applications directly to services, requests pass through ObservAI where they can be authenticated, rate-limited, logged and analyzed before reaching their destination.
 
 ---
 
@@ -27,7 +27,7 @@ As API traffic grows, teams often struggle to answer basic questions:
 * Why are requests failing?
 * How can traffic be controlled and monitored in real time?
 
-PromptGate solves these problems by acting as a centralized API control plane.
+ ObservAI solves these problems by acting as a centralized API control plane.
 
 ---
 
